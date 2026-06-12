@@ -540,9 +540,9 @@ img { display: block; max-width: 100%; }
 
 .daily-item {
   display: grid;
-  grid-template-columns: 100px 1fr 80px 70px;
+  grid-template-columns: 90px 1fr 50px 80px auto;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   padding: 14px 18px;
   border-radius: var(--radius-sm);
   background: var(--card-bg);
@@ -554,6 +554,12 @@ img { display: block; max-width: 100%; }
 
 .daily-item:hover {
   background: var(--card-hover);
+  transform: translateX(4px);
+}
+
+.daily-item.active {
+  background: var(--accent-glow);
+  border-color: var(--accent);
   transform: translateX(4px);
 }
 
@@ -587,6 +593,178 @@ img { display: block; max-width: 100%; }
 .daily-temps .low {
   color: var(--text-muted);
   margin-left: 6px;
+}
+
+/* 降雨概率 */
+.daily-pop {
+  text-align: center;
+  font-size: 13px;
+}
+
+.pop-badge {
+  display: inline-block;
+  background: rgba(100, 181, 246, 0.2);
+  color: var(--accent);
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* 额外信息（风 + UV） */
+.daily-extra {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.uv-badge {
+  display: block;
+  color: var(--accent);
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+/* 逐时预报降雨概率 */
+.hourly-pop {
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ===========================
+   每日详情展开面板
+   =========================== */
+.daily-detail {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.daily-detail.open {
+  max-height: 800px;
+}
+
+.daily-detail-inner {
+  padding: 8px 18px 18px;
+}
+
+.detail-section {
+  margin-bottom: 14px;
+}
+
+.detail-section:last-child {
+  margin-bottom: 0;
+}
+
+.detail-section-title {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: var(--text-secondary);
+}
+
+/* 降水概率折线图 */
+.pop-chart {
+  width: 100%;
+  padding: 4px 0;
+}
+
+.pop-svg {
+  width: 100%;
+  height: 260px;
+  display: block;
+  overflow: visible;
+}
+
+.pop-svg-label {
+  font-size: 12px;
+  fill: var(--text-muted);
+  text-anchor: middle;
+}
+
+.pop-val-label {
+  font-size: 14px;
+  fill: var(--text-secondary);
+  paint-order: stroke;
+  stroke: rgba(0,0,0,0.5);
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.pop-dot {
+  fill: var(--accent);
+  cursor: pointer;
+  transition: r 0.15s, fill 0.15s;
+}
+
+.pop-dot:hover {
+  r: 9;
+  fill: #ff6b6b;
+}
+
+/* AQI 显示 */
+.aqi-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.aqi-none {
+  color: var(--text-muted);
+  font-size: 13px;
+  font-style: italic;
+}
+
+.aqi-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.aqi-value {
+  font-size: 28px;
+  font-weight: 250;
+  letter-spacing: -1px;
+}
+
+.aqi-level-badge {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* AQI 等级颜色 */
+.level-good { background: rgba(76, 175, 80, 0.25); color: #81c784; }
+.level-fair { background: rgba(255, 193, 7, 0.25); color: #ffd54f; }
+.level-moderate { background: rgba(255, 152, 0, 0.25); color: #ffb74d; }
+.level-poor { background: rgba(244, 67, 54, 0.25); color: #ef9a9a; }
+.level-very-poor { background: rgba(156, 39, 176, 0.25); color: #ce93d8; }
+
+.aqi-details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.aqi-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 12px;
+}
+
+.aqi-label {
+  color: var(--text-muted);
 }
 
 /* ===========================
@@ -723,6 +901,41 @@ img { display: block; max-width: 100%; }
   min-height: 20px;
 }
 
+/* Provider 下拉框 */
+.field-select {
+  width: 100%;
+  padding: 10px 36px 10px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--text-primary);
+  font-size: 14px;
+  transition: border-color var(--transition);
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.5)' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 12px;
+  cursor: pointer;
+}
+
+.field-select:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.field-select option {
+  background: #1e1e2f;
+  color: var(--text-primary);
+}
+
+.modal-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  margin: 16px 0;
+}
+
 /* ===========================
    Toast 通知
    =========================== */
@@ -817,8 +1030,10 @@ img { display: block; max-width: 100%; }
   }
 
   .daily-item {
-    grid-template-columns: 80px 1fr 65px 60px;
-    padding: 12px 14px;
+    grid-template-columns: 70px 1fr 40px 65px;
+  }
+  .daily-extra {
+    display: none;
   }
 
   .toast {
@@ -836,9 +1051,12 @@ img { display: block; max-width: 100%; }
   }
 
   .daily-item {
-    grid-template-columns: 70px 1fr 50px;
+    grid-template-columns: 60px 1fr 35px 55px;
   }
   .daily-desc {
+    display: none;
+  }
+  .daily-extra {
     display: none;
   }
 

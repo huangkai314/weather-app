@@ -85,6 +85,18 @@
             <span class="detail-label">风力</span>
             <span class="detail-value" id="detail-windpower">--级</span>
           </div>
+          <div class="detail-card">
+            <span class="detail-label">体感温度</span>
+            <span class="detail-value" id="detail-feels">--°</span>
+          </div>
+          <div class="detail-card">
+            <span class="detail-label">能见度</span>
+            <span class="detail-value" id="detail-visibility">--km</span>
+          </div>
+          <div class="detail-card">
+            <span class="detail-label">紫外线</span>
+            <span class="detail-value" id="detail-uv">--</span>
+          </div>
         </div>
       </section>
 
@@ -109,7 +121,7 @@
 
     <!-- 页脚 -->
     <footer class="site-footer">
-      <span>数据来源: 高德地图</span>
+      <span id="data-source">数据来源: 高德地图</span>
       <span class="demo-badge" id="demo-badge">&#9679; 演示模式</span>
     </footer>
   </div>
@@ -124,12 +136,21 @@
         </button>
       </div>
       <div class="modal-body">
-        <label class="field-label" for="api-key-input">高德开放平台 API Key</label>
-        <p class="field-hint">
-          在
-          <a href="https://lbs.amap.com/" target="_blank" rel="noreferrer">lbs.amap.com</a>
-          注册并创建 <strong>Web服务</strong> 应用获取 Key。留空则使用演示数据。
-        </p>
+        <label class="field-label" for="provider-select">数据源（天气提供商）</label>
+        <div class="field-row">
+          <select id="provider-select" class="field-select">
+            <option value="amap">高德地图 (Amap)</option>
+            <option value="qweather">和风天气 (QWeather)</option>
+            <option value="seniverse">心知天气 (Seniverse)</option>
+            <option value="openweather">OpenWeather</option>
+            <option value="accuweather">AccuWeather</option>
+          </select>
+        </div>
+
+        <div class="modal-divider"></div>
+
+        <label class="field-label" id="api-key-label">API Key</label>
+        <p class="field-hint" id="api-key-hint">选择数据源后查看说明</p>
         <div class="field-row">
           <input type="text" id="api-key-input" placeholder="输入 API Key" />
           <button class="btn-primary" id="api-key-save">保存</button>
